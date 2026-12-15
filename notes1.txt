@@ -59,6 +59,12 @@ gh repo view sparkfuture22/confluent-streaming --json licenseInfo
 gh repo rename google-cloud-adk-rag-mcp-vision-bigquery-spark-labs \
  --repo sparkfuture22/confluent-streaming
 
+gh auth refresh -h github.com -s delete_repo
+gh repo delete sparkfuture22/test1 --yes
+gh repo delete sparkfuture22/desktop-tutorial --yes
+gh repo delete sparkfuture22/alex1 --yes
+
+
 ######################################################################################
 time rsync -ahP --info=progress2 --no-o --no-g --no-perms --no-times \
   /home/user1/projects/confluent-streaming \
