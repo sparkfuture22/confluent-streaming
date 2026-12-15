@@ -44,6 +44,11 @@ git push --dry-run --porcelain origin main
 #Uploading LFS objects: 100% (139/139), 311 MB | 6.9 MB/s, done. 
 
 git push -u origin main
+git status
+
+#--force-with-lease replaces the remote branch history, so use it only when deliberately resetting the GitHub repository.
+#git push --force-with-lease -u origin main
+
 git status 
 git diff --cached --stat
 
