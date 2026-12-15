@@ -1,16 +1,3 @@
-cd dataguard
-
-git init
-git config --global user.email "sparkfuture22@gmail.com"
-git config user.email
-git add .
-git commit -m "dataguard: flink validator and confluent streaming agent"
-git branch -M main
-git remote add origin https://github.com/sparkfuture22/dataguard.git
-#git remote set-url origin https://github.com/sparkfuture22/dataguard.git
-git push -u origin main
-
-
 stream lineage image link
 https://ibb.co/dsbxNHFC
 
