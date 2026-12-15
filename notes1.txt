@@ -55,7 +55,7 @@ git diff --cached --stat
 #git size in gb
 gh api 'repos/sparkfuture22/confluent-streaming/git/trees/main?recursive=1' \
   --jq '([.tree[] | select(.type=="blob") | .size] | add) / 1073741824'
-1.07 gb
+0.25 gb
 
 gh repo edit sparkfuture22/confluent-streaming --visibility public 
 gh repo edit sparkfuture22/confluent-streaming --visibility private
