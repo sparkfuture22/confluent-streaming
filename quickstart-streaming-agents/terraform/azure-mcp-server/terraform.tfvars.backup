@@ -1,0 +1,9 @@
+# Azure-hosted MCP Server Configuration
+resource_group_name = "rg-deeplearningleader-0423"
+location = "eastus2"
+mcp_bearer_token = "-kQLOc9G3wLeC6-nuJN__MFAbMoeWcA78KWkaXrPrFM"
+smtp_host = "smtp.gmail.com"
+smtp_port = "587"
+smtp_username = "sparkfuture22@gmail.com"
+smtp_password = "qzysyjwvyeiudwej"
+smtp_from = "sparkfuture22@gmail.com"

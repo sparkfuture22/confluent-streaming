@@ -1,0 +1,81 @@
+SELECT
+  question,
+  response
+FROM (SELECT 'How was the state of Colorado founded?' as question) t,
+LATERAL TABLE(ML_PREDICT('llm_textgen_model', question, MAP['debug', 'true'])) as r(response);
+
+
+SELECT
+    AI_TOOL_INVOKE(
+        'remote_mcp_model',
+        'Use the send_email tool to send an email.
+         The "to" parameter must be exactly this single string value: "sparkfuture21@gmail.com"
+         The "subject" parameter must be exactly this string value: "Direct Query Test"
+         The "body" parameter must be exactly this string value: "This email was sent directly from Confluent Cloud!"
+         Important: pass the to address as a string, not an array.',
+        MAP[],
+        MAP['send_email', 'Send an email via Gmail SMTP'],
+        MAP['debug', 'true']
+    ) AS response;
+
+https://deeplearningleader-6734-resource.openai.azure.com/
+https://deeplearningleader-6734-resource.services.ai.azure.com/openai/v1/responses
+3p1MBBDqAAOTSFc8VvinitDf1f4Zoo71v7xAK7RjM7KeiuvzXXJCJQQJ99CIACHYHv6XJ3w3AAAAACOG0yQu
+
+uv run destroy
+uv run deploy --automated --lab lab1
+uv run deploy --automated
+
+https://github.com/confluentinc/quickstart-streaming-agents/blob/master/assets/pre-setup/MongoDB-Setup.md
+sparkfuture21_db_user
+HsP02qHwOAMPC64E
+
+mongodb+srv://sparkfuture21_db_user:HsP02qHwOAMPC64E@streaming-agents-vector.nrwln5u.mongodb.net/?appName=streaming-agents-vector
+
+TF_VAR_mongodb_connection_string='mongodb+srv://streaming-agents-vector.nrwln5u.mongodb.net/'
+TF_VAR_mongodb_username='sparkfuture21_db_user'
+TF_VAR_mongodb_password='HsP02qHwOAMPC64E'
+
+TF_VAR_mongodb_connection_string_lab3='mongodb+srv://streaming-agents-vector.nrwln5u.mongodb.net/'
+TF_VAR_mongodb_username_lab3='sparkfuture21_db_user'
+TF_VAR_mongodb_password_lab3='HsP02qHwOAMPC64E'
+
+uv add pymango 
+
+
+
+{
+  "fields": [
+    {
+      "type": "vector",
+      "path": "embedding",
+      "numDimensions": 1536,
+      "similarity": "cosine"
+    }
+  ]
+}
+
+
+uv run deploy --automated
+===================================
+null_resource.run_datagen (local-exec): ✅ Published 33984 FEMA claimsto 'claims' topic in environment: streaming-agents-env-96b511e9
+null_resource.run_datagen (local-exec): Ready for Flink anomaly detection!
+null_resource.run_datagen: Creation complete after 25s [id=3509424300971651]
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+claims_table_name = "claims"
+claims_table_statement_id = "env-zzk3z3/lfcp-9k55xzv/claims-create-table"
+lab4_deployment_status = "Lab4 FEMA Fraud Detection infrastructure deployed successfully"
+✓ Deployment successful: lab4-pubsec-fraud-agents
+
+✓ All deployments completed successfully!
+Using Node 20.20.2
+✓ Confluent MCP server registered as 'confluent-cloud-mcp-server' (local scope)
+  Restart Claude Code to activate.
+
+cd ../cline1/google_labs/
+
+zip -r project.zip ~/project

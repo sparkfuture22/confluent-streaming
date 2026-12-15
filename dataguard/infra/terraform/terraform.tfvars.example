@@ -1,0 +1,27 @@
+confluent_cloud_api_key    = "<cloud-api-key>"
+confluent_cloud_api_secret = "<cloud-api-secret>"
+
+# Create everything new (default):
+create_environment   = true
+environment_name     = "dataguard"
+create_kafka_cluster = true
+kafka_cluster_name   = "dataguard"
+
+# Or reuse existing:
+# create_environment       = false
+# confluent_environment_id = "env-xxxxx"
+# create_kafka_cluster     = false
+# kafka_cluster_id         = "lkc-xxxxx"
+
+cloud         = "AWS"
+region        = "us-east-1"
+flink_max_cfu = 10
+
+# Creates the model when missing; safe to keep enabled when the model already exists.
+create_llm_textgen_model = true
+
+# Used only when create_llm_textgen_model = true.
+managed_model_name = "anthropic.claude-sonnet-4-6"
+
+# Optional. Terraform derives this from the created organization, environment, and cluster.
+rtce_mcp_endpoint = ""

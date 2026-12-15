@@ -1,0 +1,236 @@
+#checks whether create_mongodb_embedding.py is valid Python syntax.
+python -m py_compile create_mongodb_embedding.py
+
+uv run deploy --automated --lab lab2
+
+uv run python create_mongodb_embedding.py 
+ --input ./my-document.md --document-id my-document --dry-run
+uv run python create_mongodb_embedding_direct.py 
+ --input ./my-document.md --document-id my-document --dry-run
+
+uv run python create_mongodb_embedding_direct.py \
+  --text "Apache Flink supports stateful stream processing." \
+  --document-id flink-note --dry-run
+uv run python create_mongodb_embedding_direct.py \
+  --input ./notes_lab2.txt \
+  --document-id flink-note --dry-run
+
+uv run python create_mongodb_embedding.py 
+ --input ./my-document.md --document-id my-document
+uv run python create_mongodb_embedding_direct.py \
+  --input ./my-document.md \
+  --document-id my-document
+uv run python create_mongodb_embedding_direct.py \
+  --input ./my-document.md \
+  --document-id my-document
+
+uv run publish_queries azure "What is in my document?"
+uv run destroy
+
+confluent kafka topic produce raw_documents_my_document_123 \
+  --value-format avro \
+  --schema raw_documents_schema.avsc \
+  --parse-key \
+  --delimiter $'\t' \
+  --bootstrap <bootstrap-server> \
+  --api-key <kafka-api-key> \
+  --api-secret <kafka-api-secret> \
+  --schema-registry-endpoint <schema-registry-url> \
+  --schema-registry-api-key <schema-registry-api-key> \
+  --schema-registry-api-secret <schema-registry-api-secret> \
+  --environment <environment-id> \
+  --cluster <kafka-cluster-id>
+
+confluent kafka topic produce queries \
+  --value-format avro \
+  --schema queries_schema.avsc \
+  --bootstrap <bootstrap-server> \
+  --api-key <kafka-api-key> \
+  --api-secret <kafka-api-secret> \
+  --schema-registry-endpoint <schema-registry-url> \
+  --schema-registry-api-key <schema-registry-api-key> \
+  --schema-registry-api-secret <schema-registry-api-secret> \
+  --environment <environment-id> \
+  --cluster <kafka-cluster-id>
+
+terraform fmt
+terraform init
+terraform validate
+
+"azure": {
+            "connection_string": "mongodb+srv://streaming-agents-vector.nrwln5u.mongodb.net/",
+            "username": "sparkfuture21_db_user",
+            "password": "HsP02qHwOAMPC64E",
+        },
+
+sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list >/dev/null <<'EOF'
+deb [ signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse
+EOF
+sudo apt update
+sudo apt install -y mongodb-mongosh
+
+mongosh "mongodb+srv://public_readonly_user:sB948mVgIYqwUloX@cluster0.xhgx1kr.mongodb.net/vector_search"
+db.documents.countDocuments()
+db.documents.findOne({}, { _id: 0, document_id: 1, chunk: 1, embedding: { $slice: 5 } })
+
+mongosh "mongodb+srv://sparkfuture21_db_user:HsP02qHwOAMPC64E@streaming-agents-vector.nrwln5u.mongodb.net/vector_search"
+db.documents.countDocuments()
+db.documents.findOne({}, { _id: 0, document_id: 1, chunk: 1, embedding: { $slice: 5 } })
+
+SELECT
+  qe.query,
+  vs.search_results[1].document_id AS document_id_1,
+  vs.search_results[1].chunk AS chunk_1,
+  vs.search_results[1].score AS score_1
+FROM queries_embed AS qe,
+LATERAL TABLE(
+  VECTOR_SEARCH_AGG(
+    documents_vectordb_lab2,
+    DESCRIPTOR(embedding),
+    qe.embedding,
+    3
+  )
+) AS vs;
+
+
+SELECT
+  (SELECT COUNT(*) FROM queries) AS queries_count,                                    -- Your questions
+  (SELECT COUNT(*) FROM queries_embed) AS queries_embed_count,                        -- Your questions in vector form
+  (SELECT COUNT(*) FROM search_results) AS search_results_count,                      -- Vector search results
+  (SELECT COUNT(*) FROM search_results_response) AS search_results_response_count;
+
+
+terraform -chdir=terraform/core output confluent_environment_id
+terraform -chdir=terraform/core output confluent_flink_compute_pool_id
+terraform -chdir=terraform/core output confluent_kafka_cluster_display_name
+terraform -chdir=terraform/core output data.terraform_remote_state.core.outputs.confluent_flink_rest_endpoint
+
+confluent flink statement create queries-embed-insert-into \
+  --environment <env-id> \
+  --database <kafka-cluster-name> \
+  --compute-pool <compute-pool-id> \
+  --sql "INSERT INTO queries_embed SELECT query, embedding FROM queries, LATERAL TABLE(ML_PREDICT('llm_embedding_model', query));"
+
+confluent flink statement exception list search-results-create-table --environment env-71m8y1 --cloud azure --region eastus2 -o json || true
+
+confluent flink shell --compute-pool lfcp-22599nm --environment env-71m8y1
+
+INSERT INTO queries_embed
+SELECT
+  query,
+  embedding
+FROM queries,
+LATERAL TABLE(ML_PREDICT('llm_embedding_model', query));
+
+CREATE TABLE IF NOT EXISTS search_results 
+AS 
+SELECT qe.query, 
+vs.search_results[1].document_id AS document_id_1,
+vs.search_results[1].chunk AS chunk_1, 
+vs.search_results[1].score AS score_1, 
+vs.search_results[2].document_id AS document_id_2, 
+vs.search_results[2].chunk AS chunk_2, 
+vs.search_results[2].score AS score_2, 
+vs.search_results[3].document_id AS document_id_3, 
+vs.search_results[3].chunk AS chunk_3, vs.search_results[3].score AS score_3
+FROM queries_embed AS qe, 
+LATERAL TABLE(VECTOR_SEARCH_AGG( 
+  documents_vectordb_lab2, 
+  DESCRIPTOR(embedding), 
+  qe.embedding, 3 
+)) AS vs;
+
+CREATE TABLE IF NOT EXISTS search_results_response 
+AS 
+SELECT sr.query, 
+sr.document_id_1,
+sr.chunk_1, 
+sr.score_1, 
+sr.document_id_2, 
+sr.chunk_2, 
+sr.score_2, 
+sr.document_id_3,
+sr.chunk_3, 
+sr.score_3, 
+pred.response 
+FROM search_results sr, 
+LATERAL TABLE( 
+  ml_predict( 'llm_textgen_model', 
+    CONCAT( 'Based on the following search results, 
+    provide a helpful and comprehensive response to the 
+    user query based upon the relevant retrieved documents.
+    Cite the exact parts of the retrieved documents 
+    wheneverpossible.\n\nUSER QUERY: ', 
+    sr.query, '\n\nSEARCH RESULTS:\n\nDocument 1 (Similarity Score: ', CAST(sr.score_1 AS STRING), '):\nSource: ', sr.document_id_1, '\nContent: ', sr.chunk_1, '\n\nDocument 2 (Similarity Score: ', CAST(sr.score_2 AS STRING), '):\nSource: ', sr.document_id_2, '\nContent: ', sr.chunk_2, '\n\nDocument 3 (Similarity Score: ', CAST(sr.score_3 AS STRING), '):\nSource: ', sr.document_id_3, '\nContent: ', sr.chunk_3, '\n\nINSTRUCTIONS:\n- Synthesize information from the most relevant documents above\n- Provide specific, actionable guidance when possible\n- Reference document sources in your response\n- If the search results don''t contain relevant information, \
+    say so clearly\n\nRESPONSE:' ) 
+  ) 
+) AS pred;
+
+curl -X POST "https://flink.<region>.<cloud>.confluent.cloud/sql/v1/organizations/<org-id>/environments/<env-id>/statements" \
+  -u "<flink-api-key>:<flink-api-secret>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "queries-embed-insert-into",
+    "organization_id": "<org-id>",
+    "environment_id": "<env-id>",
+    "statement": "INSERT INTO queries_embed SELECT query, embedding FROM queries, LATERAL TABLE(ML_PREDICT('\''llm_embedding_model'\'', query));",
+    "properties": {
+      "sql.current-catalog": "<environment-display-name>",
+      "sql.current-database": "<kafka-cluster-display-name>"
+    },
+    "compute_pool_id": "<compute-pool-id>"
+  }'
+
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ python
+import requests
+from requests.auth import HTTPBasicAuth
+
+endpoint = "https://flink.eastus2.azure.confluent.cloud"
+org_id = "<org-id>"
+env_id = "<env-id>"
+
+payload = {
+    "name": "queries-embed-insert-into",
+    "organization_id": org_id,
+    "environment_id": env_id,
+    "compute_pool_id": "<compute-pool-id>",
+    "statement": """
+        INSERT INTO queries_embed
+        SELECT query, embedding
+        FROM queries,
+        LATERAL TABLE(ML_PREDICT('llm_embedding_model', query));
+    """,
+    "properties": {
+        "sql.current-catalog": "<environment-display-name>",
+        "sql.current-database": "<kafka-cluster-display-name>",
+    },
+}
+
+response = requests.post(
+    f"{endpoint}/sql/v1/organizations/{org_id}/environments/{env_id}/statements",
+    json=payload,
+    auth=HTTPBasicAuth("<flink-api-key>", "<flink-api-secret>"),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+
+insert into queries (query)
+select 'how to run streaming agent'
+uv run publish_queries
+How do window functions work in Flink SQL
+what are tableflow
+what is join
+
+rsync -ahP /home/user1/projects/quickstart-streaming-agents /mnt/d/myspace/code_backup/
+rsync -ahP /home/user1/projects/cline1 /mnt/d/myspace/code_backup/
+
+time rsync -ahP --info=progress2 --no-o --no-g --no-perms --no-times \
+  /home/user1/projects/quickstart-streaming-agents \
+  /mnt/d/myspace/code_backup/
+
+time rsync -ahP --info=progress2 --no-o --no-g --no-perms --no-times \
+  /home/user1/projects/cline1 \
+  /mnt/d/myspace/code_backup/

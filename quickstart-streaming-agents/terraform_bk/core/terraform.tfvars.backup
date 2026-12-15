@@ -1,0 +1,7 @@
+# Core Infrastructure Configuration
+cloud_region = "eastus2"
+confluent_cloud_api_key = "4AU6EZL6XVJLD54K"
+confluent_cloud_api_secret = "cfltfu9yYodEUHW+q+ymjim/uDyHw9jFzJvkvBWn4L+ainPLo5GaedNyoDRXlnZw"
+cloud_provider = "azure"
+azure_openai_endpoint_raw = "https://deeplearningleader-6734-resource.openai.azure.com/"
+azure_openai_api_key = "3p1MBBDqAAOTSFc8VvinitDf1f4Zoo71v7xAK7RjM7KeiuvzXXJCJQQJ99CIACHYHv6XJ3w3AAAAACOG0yQu"

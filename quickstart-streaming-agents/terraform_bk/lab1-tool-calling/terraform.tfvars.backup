@@ -1,0 +1,4 @@
+# Lab1 Configuration
+mcp_backend = "zapier"
+mcp_token = ""
+zapier_token = "ZmFhNmM2YzgtZjQ5OS00NzQzLWJlMGItYjg0MmY5ODE1OGE3OnEvY0RVL2psOHFCZlVCMlhBa3R2ak0vM2Y1VVdMRG40b2tOMGpBTjVaTWM9"

@@ -1,0 +1,349 @@
+projetc id
+pipedream-quickstart-streaming-agents
+
+projetc id
+proj_gYsxrmp
+
+PIPEDREAM oauth client name
+confluent-oauth-client
+
+PIPEDREAM_CLIENT_ID
+PNlmQBEBqK8MdUwJ__HO8aUgeKiEflcntWqGRplq4dw
+
+PIPEDREAM_CLIENT_SECRET
+h1VCjRZSSo59lfEWwvActlKU5OkplNoX6Cfa8H7w5qE
+
+
+export PIPEDREAM_CLIENT_ID='PNlmQBEBqK8MdUwJ__HO8aUgeKiEflcntWqGRplq4dw'
+export PIPEDREAM_CLIENT_SECRET='h1VCjRZSSo59lfEWwvActlKU5OkplNoX6Cfa8H7w5qE'
+#to get pipedream mcp acccess token
+curl -s -X POST https://api.pipedream.com/v1/oauth/token \
+  -H "Content-Type: application/json" \
+  -d "{
+    \"grant_type\": \"client_credentials\",
+    \"client_id\": \"${PIPEDREAM_CLIENT_ID}\",
+    \"client_secret\": \"${PIPEDREAM_CLIENT_SECRET}\"
+  }"
+
+
+
+export PIPEDREAM_CLIENT_ID='PNlmQBEBqK8MdUwJ__HO8aUgeKiEflcntWqGRplq4dw'
+export PIPEDREAM_CLIENT_SECRET='h1VCjRZSSo59lfEWwvActlKU5OkplNoX6Cfa8H7w5qE'
+#to get pipedream mcp acccess token
+python -m py_compile create-pipedream-access-token.py
+python create-pipedream-access-token.py
+{"access_token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJFZERTQSJ9.eyJqdGkiOiJmNDJjM2UyNy00NzdjLTQ4NjUtOWYwZC1kNWIxY2JjYWY1NjAiLCJpc3MiOiJodHRwczovL2FwaS5waXBlZHJlYW0uY29tIiwiZXhwIjoxNzkwNTEyNTkwLCJpYXQiOjE3OTA1MDg5OTAsIm5iZiI6MTc5MDUwODk4NSwidG9rZW5fdHlwZSI6Im9hdXRoX2FjY2Vzc190b2tlbiIsImF1ZCI6WyJhcGkiLCJjYXRjaGVyIl0sInNjb3BlcyI6WyIqIl0sInN1YiI6Im9fMXJJZ1dLOCIsInJlc291cmNlX3R5cGUiOiJvcmcifQ.OrlueZrofARB702h_EP1oZFdBOu0IanmSo128cgzwAFIHySFDWKSJSt3zorXJHZe-amt7gAvNIAxDztr3AlfAg",
+"token_type":"Bearer",
+"expires_in":3599,
+"scope":"*",
+"created_at":1790508990}
+
+TF_VAR_mcp_backend='pipedream'
+TF_VAR_pipedream_mcp_endpoint='https://remote.mcp.pipedream.net/v3'
+TF_VAR_pipedream_mcp_token='eyJ0eXAiOiJKV1QiLCJhbGciOiJFZERTQSJ9.eyJqdGkiOiJmNDJjM2UyNy00NzdjLTQ4NjUtOWYwZC1kNWIxY2JjYWY1NjAiLCJpc3MiOiJodHRwczovL2FwaS5waXBlZHJlYW0uY29tIiwiZXhwIjoxNzkwNTEyNTkwLCJpYXQiOjE3OTA1MDg5OTAsIm5iZiI6MTc5MDUwODk4NSwidG9rZW5fdHlwZSI6Im9hdXRoX2FjY2Vzc190b2tlbiIsImF1ZCI6WyJhcGkiLCJjYXRjaGVyIl0sInNjb3BlcyI6WyIqIl0sInN1YiI6Im9fMXJJZ1dLOCIsInJlc291cmNlX3R5cGUiOiJvcmcifQ.OrlueZrofARB702h_EP1oZFdBOu0IanmSo128cgzwAFIHySFDWKSJSt3zorXJHZe-amt7gAvNIAxDztr3AlfAg'
+TF_VAR_pipedream_project_id='proj_gYsxrmp'
+TF_VAR_pipedream_environment='development'
+TF_VAR_pipedream_external_user_id='sparkfuture21'
+TF_VAR_pipedream_app_slug='helper_functions'
+
+https://pipedream.com/_static/connect.html?app=gmail&connectLink=true&oauthAppId=oa_a49i9K&token=ctok_05a5861810052d4df72796b1907c11fa
+
+uv run validate mcp
+
+#only mcp server required in lab1 and lab3
+#lab2 and lab4 does not need mcp server
+uv run deploy
+
+uv run deploy --automated --lab lab1 --azure-mcp-server-deploy
+uv run deploy --automated --lab lab1 --no-azure-mcp-server-deploy
+
+ uv run destroy
+
+terraform fmt
+terraform init
+terraform validate
+
+helper_functions-send-http-request
+
+SELECT
+      AI_TOOL_INVOKE(
+          'pipedream_email_mcp_model',
+          'Use the gmail-send-email tool to send an email.
+           The "to" parameter must be an array of strings: ["sparkfuture21@gmail.com"]
+           The "subject" parameter is: Direct Query Test
+           The "body" parameter is: This email was sent directly from Confluent Cloud!
+           Important: pass the to address as an array, not a string.',
+          MAP[],
+          MAP['gmail-send-email', 'Send an email via Gmail'],
+          MAP['debug', 'true']
+      ) as response;
+
+TF_VAR_mcp_backend='custom'
+TF_VAR_custom_mcp_endpoint='https://your-public-mcp-server.example.com/mcp'
+TF_VAR_custom_mcp_token='your-bearer-token'
+
+uv run deploy --automated --lab lab1
+terraform -chdir=terraform/azure-mcp-server output -raw mcp_endpoint 
+MCP_URL="$(terraform -chdir=terraform/azure-mcp-server output -raw mcp_endpoint)"
+curl -i "${MCP_URL%/mcp}/healthz"
+
+MCP_HEALTH_URL="$(terraform -chdir=terraform/azure-mcp-server output -raw mcp_health_endpoint)"
+curl -i "$MCP_HEALTH_URL"
+
+docker images | grep streamingagentsmcp
+docker rmi <image-id-or-repository:tag>
+
+llm-textgen-connection
+https://deeplearningleader-6734-resource.openai.azure.com/openai/deployments/gpt-5-mini/chat/completions?api-version=2024-08-01-preview
+CREATE MODEL `streaming-agents-env-b226d3ce`.`streaming-agents-cluster-b226d3ce`.`llm_textgen_model` 
+INPUT (prompt STRING) 
+OUTPUT (response STRING) 
+WITH(
+   'provider' = 'azureopenai', 
+   'task' = 'text_generation', 
+   'azureopenai.connection' = 'llm-textgen-connection', 
+   'azureopenai.model_version' = '2025-08-07',
+   'azureopenai.PARAMS.max_completion_tokens' = '2048'
+);
+
+llm-embedding-connection
+https://deeplearningleader-6734-resource.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-08-01-preview
+CREATE MODEL `streaming-agents-env-b226d3ce`.`streaming-agents-cluster-b226d3ce`.`llm_embedding_model` 
+INPUT (text STRING) 
+OUTPUT (embedding ARRAY<FLOAT>)
+WITH ( 
+  'provider' = 'azureopenai', 
+  'task' = 'embedding', 
+  'azureopenai.connection' = 'llm-embedding-connection' 
+);
+
+remote-mcp-connection
+https://streaming-agents-mcp-878d77.proudmeadow-42732cec.eastus2.azurecontainerapps.io/mcp
+CREATE CONNECTION IF NOT EXISTS `<environment>`.`<database>`.`remote-mcp-connection`
+WITH (
+  'type' = 'MCP_SERVER',
+  'endpoint' = '<effective_mcp_endpoint>',
+  'token' = '<effective_mcp_token>',
+  'transport-type' = 'STREAMABLE_HTTP'
+);
+CREATE CONNECTION IF NOT EXISTS `streaming-agents-env-b226d3ce`.`streaming-agents-cluster-b226d3ce`.`remote-mcp-connection` WITH (
+  'endpoint' = 'https://streaming-agents-mcp-878d77.proudmeadow-42732cec.eastus2.azurecontainerapps.io/mcp',
+  'token' = '******',
+  'transport-type' = '******',
+  'type' = 'MCP_SERVER'
+)
+
+CREATE MODEL IF NOT EXISTS `streaming-agents-env-b226d3ce`.`streaming-agents-cluster-b226d3ce`.`remote_mcp_model`
+INPUT (prompt STRING)
+OUTPUT (response STRING)
+WITH (
+  'provider' = 'azureopenai',
+  'task' = 'text_generation',
+  'azureopenai.connection' = 'llm-textgen-connection',
+  'mcp.connection' = 'remote-mcp-connection'
+);
+
+MCP_ENDPOINT="$(terraform -chdir=terraform/azure-mcp-server output -raw mcp_endpoint)"
+MCP_TOKEN="$(terraform -chdir=terraform/azure-mcp-server output -raw mcp_token)"
+echo "$MCP_ENDPOINT"
+CREATE CONNECTION `remote-mcp-connection`
+WITH (
+  'type' = 'mcp',
+  'endpoint' = '<your-mcp-endpoint-url>',
+  'auth.type' = 'bearer',
+  'auth.token' = '<your-mcp-token>',
+  'transport' = 'streamable_http'
+);
+
+CREATE MODEL IF NOT EXISTS remote_mcp_model
+INPUT (prompt STRING)
+OUTPUT (response STRING)
+WITH (
+  'provider' = 'azureopenai',
+  'task' = 'text_generation',
+  'azureopenai.connection' = '<your-llm-connection-name>',
+  'mcp.connection' = 'remote-mcp-connection'
+);
+
+confluent flink shell --environment env-j2g352 --database lkc-571m222 --compute-pool lfcp-k86g77m 
+
+https://myaccount.google.com/apppasswords
+
+SELECT
+      AI_TOOL_INVOKE(
+          'remote_mcp_model',
+          'Use the send_email tool to send an email.
+           The "to" parameter must be a single string value: "sparkfuture22@gmail.com"
+           The "subject" parameter is: Direct Query Test
+           The "body" parameter is: This email was sent directly from Confluent Cloud!
+           Important: pass the to address as a string, not an array.',
+          MAP[],
+          MAP['send_email', 'Send an email via Gmail SMTP'],
+          MAP['debug', 'true']
+      ) as response;
+
+confluent flink statement create flink_send_email \
+  --environment <env-id> \
+  --database <kafka-cluster-name> \
+  --compute-pool <compute-pool-id> \
+  --sql "SELECT
+      AI_TOOL_INVOKE(
+          'remote_mcp_model',
+          'Use the send_email tool to send an email.
+           The "to" parameter must be a single string value: "sparkfuture22@gmail.com"
+           The "subject" parameter is: Direct Query Test
+           The "body" parameter is: This email was sent directly from Confluent Cloud!
+           Important: pass the to address as a string, not an array.',
+          MAP[],
+          MAP['send_email', 'Send an email via Gmail SMTP'],
+          MAP['debug', 'true']
+      ) as response;"
+
+confluent flink statement create flink_send_email \
+  --environment env-j2g352 \
+  --database lkc-571m222 \
+  --compute-pool lfcp-k86g77m \
+  --sql "SELECT
+      AI_TOOL_INVOKE(
+          'remote_mcp_model',
+          'Use the send_email tool to send an email.
+           The "to" parameter must be a single string value: "sparkfuture22@gmail.com"
+           The "subject" parameter is: Direct Query Test
+           The "body" parameter is: This email was sent directly from Confluent Cloud!
+           Important: pass the to address as a string, not an array.',
+          MAP[],
+          MAP['send_email', 'Send an email via Gmail SMTP'],
+          MAP['debug', 'true']
+      ) as response;"
+  
+  
+printf "2\ny\n" | uv run destroy
+
+MCP_URL="$(terraform -chdir=terraform/azure-mcp-server output -raw mcp_endpoint)"
+MCP_TOKEN="$(terraform -chdir=terraform/azure-mcp-server output -raw mcp_token)"
+curl -sS -X POST "$MCP_URL" \
+  -H "Authorization: Bearer $MCP_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "http_get",
+      "arguments": {
+        "url": "http://river-retail-resellers.s3-website-us-east-1.amazonaws.com/"
+      }
+    }
+  }'
+
+  confluent flink shell --compute-pool lfcp-6k7o2y6 --environment env-87owd5 --database lkc-zmy3xkz
+  SELECT
+      AI_TOOL_INVOKE(
+          'remote_mcp_model',
+          'Use the http_get tool to fetch this URL: http://river-retail-resellers.s3-website-us-east-1.amazonaws.com/
+           Return a short summary of the page content.',
+          MAP[],
+          MAP['http_get', 'Fetch a URL with HTTP GET'],
+          MAP['debug', 'true']
+      ) as response;
+
+
+CREATE AGENT price_match_agent_json2
+USING MODEL remote_mcp_model
+USING PROMPT 'You are a price matching assistant that performs the following steps:
+
+1. SCRAPE COMPETITOR PRICE: Use the helper_functions-send-http-request tool to extract page contents from the competitor URL provided in the prompt.
+
+2. EXTRACT PRICE: Analyze the scraped page content to find the product that most closely matches the product name. Extract only the price in format: XX.XX (for example: 29.95). If you cannot find a valid price, stop here.
+
+3. COMPARE AND NOTIFY: Compare the extracted competitor price with our order price. If the competitor price is lower than our price, use the gmail-send-email tool to send a price match notification email. Use the exact format provided in the prompt for the email subject and body.
+
+Return your results in json format with following fields:
+CompetitorPrice:
+[price as XX.XX, or "Not found"]
+
+Decision:
+[PRICE_MATCH or NO_MATCH]
+
+Summary:
+[One sentence describing what you found and what action you took]'
+USING TOOLS lab1_remote_mcp
+COMMENT 'Consolidated agent for scraping competitor prices and sending price match notifications'
+WITH (
+  'max_consecutive_failures' = '2',
+  'MAX_ITERATIONS' = '10'
+);
+
+
+CREATE TABLE price_match_results_json2 AS
+SELECT
+    pmi.order_id,
+    pmi.product_name,
+    pmi.customer_email,
+    CAST(CAST(pmi.order_price AS DECIMAL(10, 2)) AS STRING) as order_price,
+    agent_result.status as agent_status,
+    CAST(JSON_VALUE(raw_response, '$.CompetitorPrice') AS DECIMAL(10, 2)) AS competitor_price,
+    JSON_VALUE(agent_result.response, '$.Decision') AS decision,
+    JSON_VALUE(agent_result.response, '$.Summary') AS summary,
+    CAST(agent_result.response AS STRING) AS raw_response
+FROM enriched_orders pmi,
+LATERAL TABLE(
+    AI_RUN_AGENT(
+        'price_match_agent_json2',
+         CONCAT(
+          'COMPETITOR URL: http://river-retail-resellers.s3-website-us-east-1.amazonaws.com/',
+          '
+          PRODUCT NAME: ', pmi.product_name, '
+          
+          OUR ORDER PRICE: $', CAST(CAST(pmi.order_price AS DECIMAL(10, 2)) AS STRING), '
+          
+          EMAIL RECIPIENT: sparkfuture22@gmail.com
+          
+          EMAIL SUBJECT: ✅ Great News! Price Match Applied - Order #', pmi.order_id, '
+          
+          EMAIL BODY TEMPLATE:
+          Subject: Your Price Match Has Been Applied - Order #', pmi.order_id, '
+          
+          Dear Valued Customer,
+          
+          We have great news! We found a better price for your recent purchase and have automatically applied a price match.
+          
+          📦 ORDER DETAILS:
+             • Order Number: #', pmi.order_id, '
+             • Product: ', pmi.product_name, '
+          
+          💰 PRICE MATCH DETAILS:
+             • Original Price: $', CAST(CAST(pmi.order_price AS DECIMAL(10, 2)) AS STRING), '
+             • Competitor Price Found: $[INSERT_COMPETITOR_PRICE]
+             • Your Savings: $[INSERT_SAVINGS]
+          
+          ✅ ACTION TAKEN:
+          We have processed a price match refund of $[INSERT_SAVINGS] back to your original payment method. You should see this credit within 3-5 business days.
+          
+          🛒 WHY WE DO THIS:
+          We are committed to offering you the best prices. Our automated price matching system continuously monitors competitor prices to ensure you always get the best deal.
+          
+          Thank you for choosing River Retail. We appreciate your business!
+          
+          Best regards,
+          River Retail Customer Success Team
+          📧 support@riverretail.com | 📞 1-800-RIVER-HELP
+          
+          ---
+          This is an automated message from our price matching system.'
+        ),
+        pmi.order_id,
+        MAP['debug', 'true']
+    )
+) as agent_result(status, response);
+
+
+=======================================================
+LAB 1 DATA PUBLISHING SUMMARY
+=======================================================
+  customers     published:   50  failed:   0  total:   50
+  products      published:   17  failed:   0  total:   17
+  orders        published:   10  failed:   0  total:   10
+=======================================================
+
+printf "2\ny\n" | uv run destroy

@@ -1,0 +1,6 @@
+uv run deploy --automated --lab lab4
+
+uv run lab4_ingest_sample_policies --dry-run
+uv run lab4_ingest_sample_policies
+#Upserted 30 policy chunks into vector_search.documents; Atlas index 'vector_index' uses 1536 dimensions.
+

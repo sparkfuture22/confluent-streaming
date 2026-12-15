@@ -1,0 +1,381 @@
+sudo apt update
+sudo apt install -y git curl build-essential
+
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+
+git clone https://github.com/confluentinc/quickstart-streaming-agents.git
+Build, deploy, and orchestrate event-driven agents natively on Apache Flink® and Apache Kafka®
+
+cd quickstart-streaming-agents
+
+uv sync
+
+rsync -avhP /home/user1/projects/cline1 /mnt/d/myspace/code_backup/
+
+rsync -avhP /home/user1/projects/quickstart-streaming-agents /mnt/d/myspace/code_backup/
+
+azure model
+gpt-4.1-mini
+azure api key
+3p1MBBDqAAOTSFc8VvinitDf1f4Zoo71v7xAK7RjM7KeiuvzXXJCJQQJ99CIACHYHv6XJ3w3AAAAACOG0yQu
+
+
+sudo apt-get update
+sudo apt-get install -y curl
+curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+az version
+
+
+az login
+az login --use-device-code
+az account list --output table
+az account show --output table
+
+az group list \
+  --query "[?starts_with(name, 'streaming-agents-openai-')].name" \
+  --output table
+
+az resource list \
+  --resource-group streaming-agents-openai-m1bj6w \
+  --output table
+
+az group delete \
+  --name streaming-agents-openai-m1bj6w \
+  --yes \
+  --no-wait
+
+az group delete \
+  --name streaming-agents-openai-sx5akx \
+  --yes \
+  --no-wait
+
+az group exists \
+  --name streaming-agents-openai-sx5akx
+  
+az provider show \
+  --namespace Microsoft.CognitiveServices \
+  --query "registrationState" \
+  --output tsv
+
+
+uv run api-keys create
+deeplearningleader@outlook.com
+
+gpt-5-mini
+https://deeplearningleader-6734-resource.services.ai.azure.com/openai/v1/responses
+`
+text-embedding-3-small
+https://deeplearningleader-6734-resource.services.ai.azure.com
+
+python scripts/common/test_azure_openai_credentials.py --endpoint https://deeplearningleader-6734-resource.services.ai.azure.com \
+--api-key 3p1MBBDqAAOTSFc8VvinitDf1f4Zoo71v7xAK7RjM7KeiuvzXXJCJQQJ99CIACHYHv6XJ3w3AAAAACOG0yQu
+
+
+az cognitiveservices account deployment list \
+  --name deeplearningleader-6734-resource \
+  --resource-group rg-deeplearningleader-0423 \
+  --output table
+Name                    ResourceGroup
+----------------------  --------------------------
+gpt-5-mini              rg-deeplearningleader-0423
+text-embedding-3-small  rg-deeplearningleader-0423
+
+az cognitiveservices account keys list \
+  --name deeplearningleader-6734-resource \
+  --resource-group rg-deeplearningleader-0423 \
+  --query key1 \
+  --output tsv
+
+
+grep -R -E \
+  "AZURE_OPENAI|AZURE_ENDPOINT|OPENAI_API_KEY|EMBEDDING|DEPLOYMENT" \
+  -n . \
+  --exclude-dir=.venv \
+  --exclude-dir=.git
+
+################################################################
+The effective Azure configuration is:
+
+text
+
+Resource:
+deeplearningleader-6734-resource
+
+Resource group:
+rg-deeplearningleader-0423
+
+Region:
+eastus2
+
+Chat deployment:
+gpt-5-mini
+
+Embedding deployment:
+text-embedding-3-small
+
+Endpoint:
+https://deeplearningleader-6734-resource.cognitiveservices.azure.com/
+################################################################
+
+uv run python -m py_compile workshop_key_manager.py
+
+First verify the active subscription:
+az account show --output table
+
+List all resource groups in that subscription:
+az group list --output table
+
+az resource list \
+  --resource-group "rg-deeplearningleader-0423" \
+  --output table
+
+az consumption usage list \
+  --start-date 2026-09-14 \
+  --end-date 2026-09-15 \
+  --query "[?contains(resourceGroup, 'rg-deeplearningleader-0423')].{Date:usageStart,Resource:instanceName,Service:consumedService,Quantity:quantity,Cost:pretaxCost}" \
+  --output table
+
+az group list \
+  --query "[?starts_with(name, 'streaming-agents-openai-')].{Name:name,Location:location,State:properties.provisioningState}" \
+  --output table
+
+az resource list \
+  --resource-group "streaming-agents-openai-sx5akx" \
+  --output table
+
+az group show \
+  --name rg-deeplearningleader-0423 \
+  --output table
+
+Zapier
+endpoint
+https://mcp.zapier.com/api/v1/connect
+toker/api key
+ZmFhNmM2YzgtZjQ5OS00NzQzLWJlMGItYjg0MmY5ODE1OGE3OnEvY0RVL2psOHFCZlVCMlhBa3R2ak0vM2Y1VVdMRG40b2tOMGpBTjVaTWM9
+
+endpoint
+https://mcp.zapier.com/api/v1/connect?token=ZmFhNmM2YzgtZjQ5OS00NzQzLWJlMGItYjg0MmY5ODE1OGE3OnEvY0RVL2psOHFCZlVCMlhBa3R2ak0vM2Y1VVdMRG40b2tOMGpBTjVaTWM9
+
+
+sudo apt-get update
+sudo apt-get install -y gnupg curl
+curl -fsSL https://apt.releases.hashicorp.com/gpg \
+  | sudo gpg --dearmor \
+  -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" \
+  | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt-get update
+sudo apt-get install -y terraform
+
+https://deeplearningleader-6734-resource.services.ai.azure.com/api/projects/deeplearningleader-6734
+gpt-5-mini
+https://deeplearningleader-6734-resource.services.ai.azure.com/openai/v1/responses
+
+text-embedding
+https://deeplearningleader-6734-resource.services.ai.azure.com
+
+The Confluent Cloud signup process illustrated in this video includes a step to enter payment details. 
+This requirement has been modified. Use the promo code EVENTS101 to receive $25 of free Confluent Cloud usage. 
+Use the promo code CONFLUENTDEV1 to delay entering a credit card for 30 days.
+
+Use the promo codes GOVERNINGSTREAMS101 & CONFLUENTDEV1 to get $25 of free Confluent Cloud usage and skip credit card entry.
+
+git grep -n -i "text-embedding-ada-002"
+terraform apply "recreate-kafka-key.plan"
+
+
+confluent environment list
+confluent environment use env-w0y8qm
+confluent kafka cluster list
+confluent api-key list
+
+git restore --source=HEAD -- terraform
+
+
+terraform plan \
+  -target='confluent_api_key.app-manager-kafka-api-key' \
+  -out=recreate-kafka-key.plan
+
+grep -RIl 'text-embedding-ada-002' terraform | \
+  xargs sed -i 's/text-embedding-ada-002/text-embedding-3-small/g'
+
+main.tf
+line 563
+  statement = "CREATE MODEL `${confluent_environment.staging.display_name}`.`${confluent_kafka_cluster.standard.display_name}`.`llm_embedding_model` INPUT (text STRING) OUTPUT (embedding ARRAY<FLOAT>) WITH( 'provider' = 'azureopenai', 'task' = 'embedding', 'azureopenai.connection' = '${confluent_flink_connection.azureopenai_embedding_connection[0].display_name}', 'azureopenai.input_format' = 'AZURE-EMBED' );"
+
+cd terraform/core
+terraform init
+
+terraform fmt
+terraform validate
+terraform plan -out=embedding-fix-2.plan
+terraform plan
+terraform apply embedding-fix-2.plan
+
+uv run deploy --help
+uv run deploy 2>&1 | tee deploy-retry.log
+
+export AZURE_KEY=3p1MBBDqAAOTSFc8VvinitDf1f4Zoo71v7xAK7RjM7KeiuvzXXJCJQQJ99CIACHYHv6XJ3w3AAAAACOG0yQu
+read -s AZURE_KEY
+curl -sS \
+  -X POST \
+  "https://deeplearningleader-6734-resource.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-08-01-preview" \
+  -H "Content-Type: application/json" \
+  -H "api-key: ${AZURE_KEY}" \
+  -d '{"input":"test"}'
+unset AZURE_KEY
+
+export AZURE_KEY=3p1MBBDqAAOTSFc8VvinitDf1f4Zoo71v7xAK7RjM7KeiuvzXXJCJQQJ99CIACHYHv6XJ3w3AAAAACOG0yQu
+curl -sS \
+  -X POST \
+  "https://deeplearningleader-6734-resource.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-08-01-preview" \
+  -H "Content-Type: application/json" \
+  -H "api-key: ${AZURE_KEY}" \
+  -d '{"input":"test"}'
+unset AZURE_KEY
+
+confluent environment list
+confluent kafka cluster list
+confluent flink compute-pool list \
+  --environment env-po5do2 \
+  --region eastus2
+
+confluent environment list
+  Current |     ID     | Name | Stream Governance Package  
+----------+------------+------+----------------------------
+  *       | env-w0y8qm | bk   | ADVANCED       
+
+confluent kafka cluster list
+ZmFhNmM2YzgtZjQ5OS00NzQzLWJlMGItYjg0MmY5ODE1OGE3OnEvY0RVL2psOHFCZlVCMlhBa3R2ak0vM2Y1VVdMRG40b2tOMGpBTjVaTWM9
+
+confluent flink compute-pool list \
+  --environment env-po5do2 \
+  --region eastus2
+None
+
+cd ~/projects/quickstart-streaming-agents/terraform/core
+terraform init
+terraform validate
+terraform plan -out=rebuild.plan
+
+
+cd ~/projects/quickstart-streaming-agents/terraform/core
+terraform init
+terraform validate
+cd ~/projects/quickstart-streaming-agents
+uv run deploy 2>&1 | tee deploy-rebuild.log
+echo "${PIPESTATUS[0]}"
+tail -n 120 deploy-rebuild.log
+grep -n -E 'Error:|FAILED|failed|✗' deploy-rebuild.log
+
+confluent environment list
+confluent kafka cluster list
+confluent flink compute-pool list \
+  --environment env-rgzn71 \
+  --region eastus2
+confluent flink connection list \
+  --environment env-rgzn71 \
+  --cloud azure \
+  --region eastus2
+
+confluent flink statement list \
+  --environment env-rgzn71 \
+  --cloud azure \
+  --region eastus2
+
+ confluent flink statement describe \
+  tf-2026-09-15-010146-590ed145-f914-42f9-9c22-a3a17c309592 \
+  --cloud azure \
+  --region eastus2
+
+ confluent flink statement describe \
+  workspace-2026-09-15-013629-2e2cfb61-074a-45ff-ad6e-ae9583a777ce \
+  --cloud azure \
+  --region eastus2
+
+confluent flink connection describe \
+  llm-embedding-connection \
+  --environment env-rgzn71 \
+  --cloud azure \
+  --region eastus2
+
+Endpoint      | https://deeplearningleader-6734-resource.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-08-01-preview
+
+export AZURE_KEY=3p1MBBDqAAOTSFc8VvinitDf1f4Zoo71v7xAK7RjM7KeiuvzXXJCJQQJ99CIACHYHv6XJ3w3AAAAACOG0yQu
+curl -sS \
+  -X POST \
+  "https://deeplearningleader-6734-resource.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-08-01-preview" \
+  -H "Content-Type: application/json" \
+  -H "api-key: ${AZURE_KEY}" \
+  -d '{"input":"test"}'
+
+
+CREATE MODEL `streaming-agents-env-45b5700a`.`streaming-agents-cluster-45b5700a`.`llm-embedding-connection1`
+INPUT (text STRING)
+OUTPUT (embedding ARRAY<FLOAT>)
+WITH (
+  'provider' = 'azureopenai',
+  'task' = 'embedding',
+  'azureopenai.connection' = 'llm-embedding-connection',
+  'azureopenai.model_version' = '2024-08-01'
+);
+
+curl -sS \
+  -X POST \
+  "https://deeplearningleader-6734-resource.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-10-21" \
+  -H "Content-Type: application/json" \
+  -H "api-key: ${AZURE_KEY}" \
+  -d '{"input":"test"}'
+
+CREATE MODEL `streaming-agents-env-45b5700a`.`streaming-agents-cluster-45b5700a`.`test1`
+INPUT (text STRING)
+OUTPUT (embedding ARRAY<FLOAT>)
+WITH (
+  'provider' = 'azureopenai',
+  'task' = 'embedding',
+  'azureopenai.connection' = 'test1',
+  'azureopenai.model_version' = '2024-10-21'
+);
+
+curl -sS \
+  -X POST \
+  "https://deeplearningleader-6734-resource.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-10-21" \
+  -H "Content-Type: application/json" \
+  -H "api-key: ${AZURE_KEY}" \
+  -d '{
+    "model": "text-embedding-3-small",
+    "input": "test"
+  }'
+
+CREATE MODEL `streaming-agents-env-45b5700a`.`streaming-agents-cluster-45b5700a`.`test125`
+INPUT (text STRING)
+OUTPUT (embedding ARRAY<FLOAT>)
+WITH (
+  'provider' = 'azureopenai',
+  'task' = 'embedding',
+  'azureopenai.connection' = 'test12'
+
+);
+
+curl -sS \
+  -X POST \
+  "https://deeplearningleader-6734-resource.openai.azure.com/openai/v1/embeddings" \
+  -H "Content-Type: application/json" \
+  -H "api-key: ${AZURE_KEY}" \
+  -d '{
+    "model": "text-embedding-3-small",
+    "input": "test"
+  }'
+
+
+
+
+https://deeplearningleader-6734-resource.openai.azure.com/
+
+  cd ~/projects/quickstart-streaming-agents/terraform/core
+terraform plan
+
+Environment: env-rgzn71
+Compute pool: lfcp-gq9g91m
+Kafka cluster: lkc-v7636yp

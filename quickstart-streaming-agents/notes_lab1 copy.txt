@@ -1,0 +1,69 @@
+SELECT
+  question,
+  response
+FROM (SELECT 'How was the state of Colorado founded?' as question) t,
+LATERAL TABLE(ML_PREDICT('llm_textgen_model', question, MAP['debug', 'true'])) as r(response);
+
+show connections;
+llm-embedding-connection
+llm-textgen-connection
+remote-mcp-connection
+
+show models;
+llm_embedding_model
+llm_textgen_model
+remote_mcp_model
+
+CREATE TABLE `streaming-agents-env-a7cf6337`.`streaming-agents-cluster-a7cf6337`.`customers` (
+  `customer_id` STRING NOT NULL,
+  `customer_email` STRING NOT NULL,
+  `customer_name` STRING NOT NULL,
+  `state` STRING NOT NULL,
+  `updated_at` TIMESTAMP(3) WITH LOCAL TIME ZONE NOT NULL
+);
+
+CREATE CONNECTION IF NOT EXISTS `streaming-agents-env-a7cf6337`.`streaming-agents-cluster-a7cf6337`.`remote-mcp-connection` WITH (
+  'endpoint' = 'https://mcp.zapier.com/api/v1/connect',
+  'token' = '******',
+  'transport-type' = '******',
+  'type' = 'MCP_SERVER'
+)
+
+CREATE MODEL IF NOT EXISTS `streaming-agents-env-a7cf6337`.`streaming-agents-cluster-a7cf6337`.`remote_mcp_model`
+INPUT (prompt STRING)
+OUTPUT (response STRING)
+WITH (
+  'provider' = 'azureopenai',
+  'task' = 'text_generation',
+  'azureopenai.connection' = 'llm-textgen-connection',
+  'mcp.connection' = 'remote-mcp-connection'
+);
+
+CREATE MODEL `streaming-agents-env-a7cf6337`.`streaming-agents-cluster-a7cf6337`.`llm_textgen_model` 
+INPUT (prompt STRING) OUTPUT (response STRING) 
+WITH( 
+    'provider' = 'azureopenai', 
+    'task' = 'text_generation', 
+    'azureopenai.connection' = 'llm-textgen-connection', 
+    'azureopenai.model_version' = '2025-08-07', 
+    'azureopenai.PARAMS.max_completion_tokens' = '2048' );
+
+CREATE MODEL `streaming-agents-env-a7cf6337`.`streaming-agents-cluster-a7cf6337`.`llm_embedding_model` 
+INPUT (text STRING) OUTPUT (embedding ARRAY<FLOAT>)
+ WITH ( 
+    'provider' = 'azureopenai', 
+    'task' = 'embedding', 
+    'azureopenai.connection' = 'llm-embedding-connection' );
+
+SELECT
+      AI_TOOL_INVOKE(
+          'remote_mcp_model',
+          'Use the send_email tool to send an email. 
+           The "to" parameter must be a single string value: "sparkfuture21@gmail.com"
+           The "subject" parameter is: Direct Query Test
+           The "body" parameter is: This email was sent directly from Confluent Cloud!
+           Important: pass the to address as a string, not an array.',
+          MAP[],
+          MAP['send_email', 'Send an email via Gmail SMTP'],
+          MAP['debug', 'true']
+      ) as response;

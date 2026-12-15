@@ -1,0 +1,83 @@
+git clone https://github.com/confluentinc/quickstart-streamhouse.git
+A **Streamhouse** is a data architecture that continuously captures, processes, governs, 
+and serves the current state of the business to applications, AI agents, and analytics,
+so they all work from the same fresh, trusted source of truth. 
+It sits alongside your warehouse or lakehouse, not in place of it.
+- **Always current:** data updates as business events happen, not on a batch schedule.
+- **Mission critical:** built to production service levels, because the business depends on it.
+- **Decentralized:** the same trusted context, in whatever shape each consumer needs, wherever it's needed.
+
+cd quickstart-streamhouse
+
+https://github.com/confluentinc/quickstart-streamhouse/blob/master/docs/agentic-pit-decisions/walkthrough.md
+
+Hi there! If you’re an existing customer you need not create a new account. 
+Please follow the steps in this document to claim your environment. 
+https://bit.ly/cflt-customer
+
+https://docs.google.com/forms/d/e/1FAIpQLSfcP4k2GyF6kKcRGrkB7lbvE6zcK5VW6dtrnMRN0FJD73rJEg/viewform
+
+
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+echo >> /home/user1/.bashrc
+echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"' >> /home/user1/.bashrc
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+
+brew install git uv
+brew tap hashicorp/tap
+brew install hashicorp/tap/terraform
+brew install --cask confluent-cli
+
+git --version
+uv --version
+terraform -version
+confluent version
+
+confluent login --save
+
+Confluent Cloud
+URL	https://confluent.cloud/environments/env-vz7wqn
+Username	tmm+wp8@confluent.io
+Password	goM1BzqGBk8Wu*E!g#y&
+Deployment command	uv run deploy --environment env-vz7wqn
+use the above Username and Password
+
+=========================================================================
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+lab_tables = [
+  "car_telemetry",
+  "driver_race_history",
+  "llm_textgen_model",
+  "race_standings",
+]
+✓ Deployment successful: agentic-pit-decisions
+
+✓ All deployments completed successfully!
+
+=== Agentic Pit Decisions: credential card and race history ===
+✓ Wrote the credential card tmp/agentic-pit-decisions-card.env
+  Seeding driver_race_history (198 rows) via a bounded Flink INSERT...
+  Seeded and verified 198 rows.
+
+✓ Agentic Pit Decisions is ready.
+  In the SQL workspace, use catalog ee008-environment and database streamhouse-db3302cc-cluster.
+  Then follow docs/agentic-pit-decisions/walkthrough.md.
+  =========================================================================
+
+use catalog ee008-environment 
+and database streamhouse-db3302cc-cluster
+
+uv run destroy
+
+uv run destroy --lab agentic-pit-decisions
+
+to destroy resources but keep the credentials file:
+printf "y\nn\n" | uv run destroy
+
+printf "y\ny\n" | uv run destroy
+First y: confirm destruction.
+Second y: delete credentials.env.

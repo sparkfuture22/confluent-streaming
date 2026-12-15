@@ -1,0 +1,29 @@
+az login
+confluent environment list
+# no mcp server deploy
+uv run deploy --automated --lab lab3
+
+uv run deploy --automated --lab lab3 --azure-mcp-server-deploy
+uv run deploy --automated --lab lab3 --no-azure-mcp-server-deploy
+
+ All deployments completed successfully!
+Using Node 20.20.2
+✓ Confluent MCP server registered as 'confluent-cloud-mcp-server' (local scope)
+  Restart Claude Code to activate.
+
+find . -type f | grep -Ei \
+  'lab3|new.?orleans|event|document|publish'
+  
+terraform -chdir=terraform output
+uv run publish_docs --lab3 --dry-run
+uv run publish_docs --lab3
+
+SHOW TABLES;
+DESCRIBE documents_vectordb_lab3;
+SHOW CREATE TABLE documents_vectordb_lab3;
+
+
+az containerapp env show --name streaming-agents-mcp-env-878d77 --resource-group rg-deeplearningleader-0423 --subscription 4c7698bc-f975-4624-837c-17b412abc079 --query '{name:name,location:location,state:properties.provisioningState,properties:properties}' -o json
+
+RESOURCE_ID='/subscriptions/4c7698bc-f975-4624-837c-17b412abc079/resourceGroups/rg-deeplearningleader-0423/providers/Microsoft.App/managedEnvironments/streaming-agents-mcp-env-878d77'
+az monitor activity-log list --resource-id "$RESOURCE_ID" --start-time "$(date -u -d '2 hours ago' +%Y-%m-%dT%H:%M:%SZ)" --status Failed --query '[].{time:eventTimestamp,operation:operationName.localizedValue,status:status.localizedValue,subStatus:subStatus.localizedValue,details:properties.statusMessage}' -o json
